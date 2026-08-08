@@ -1,12 +1,12 @@
 namespace ECommerce.Api.Models;
 
-public class CartItems : BaseEntity
+public class CartItem : BaseEntity
 {
   public Guid CartId { get; set; }
-  public ICollection<Cart> Carts { get; set; } = [];
+  public Cart Cart { get; set; } = null!;
 
   public Guid ProductId { get; set; }
-  public ICollection<Product> Products { get; set; } = [];
+  public Product Product { get; set; } = null!;
 
   public int Quantity { get; set; }
 }
