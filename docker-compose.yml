@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:18.3-alpine3.23
+    container_name: zx-commerce-postgres
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    ports:
+      - "5435:5432"
+    restart: unless-stopped
+    networks:
+      - zx-commerce-network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  zx-commerce-network:
+    driver: bridge
