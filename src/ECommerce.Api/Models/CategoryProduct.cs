@@ -2,7 +2,7 @@ namespace ECommerce.Api.Models;
 
 public class CategoryProduct
 {
-  public Guid CategoryId { get; set; }
+  public int CategoryId { get; set; }
   public Category Category { get; set; } = null!;
 
   public Guid ProductId { get; set; }

@@ -16,9 +16,9 @@ public class AppDbContext : DbContext
   public DbSet<Order> Orders => Set<Order>();
   public DbSet<OrderItem> OrderItems => Set<OrderItem>();
 
-  protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) => optionsBuilder
-    .UseNpgsql()
-    .UseSnakeCaseNamingConvention();
+  // protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) => optionsBuilder
+  //   .UseNpgsql()
+  //   .UseSnakeCaseNamingConvention();
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
   {
@@ -58,7 +58,7 @@ public class AppDbContext : DbContext
       .HasMaxLength(50);
 
     modelBuilder.Entity<CategoryProduct>()
-      .HasIndex(cp => new { cp.CategoryId, cp.ProductId });
+      .HasKey(cp => new { cp.CategoryId, cp.ProductId });
 
     modelBuilder.Entity<CategoryProduct>()
       .HasOne(cp => cp.Category)
