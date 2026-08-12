@@ -331,7 +331,7 @@ namespace ECommerce.Api.Data.Migrations
                         .HasConstraintName("fk_cart_items_carts_cart_id");
 
                     b.HasOne("ECommerce.Api.Models.Product", "Product")
-                        .WithMany("CartItems")
+                        .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
@@ -413,8 +413,6 @@ namespace ECommerce.Api.Data.Migrations
 
             modelBuilder.Entity("ECommerce.Api.Models.Product", b =>
                 {
-                    b.Navigation("CartItems");
-
                     b.Navigation("CategoryProducts");
 
                     b.Navigation("OrderItems");

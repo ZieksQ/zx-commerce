@@ -17,5 +17,6 @@ builder.Services.AddDbContext<AppDbContext>(options => options
 var app = builder.Build();
 
 app.MapUserEndpoints();
+app.MapProductEndpoints();
 
 app.Run();

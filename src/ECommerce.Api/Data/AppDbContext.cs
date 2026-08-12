@@ -111,7 +111,7 @@ public class AppDbContext : DbContext
 
     modelBuilder.Entity<CartItem>()
       .HasOne(ci => ci.Product)
-      .WithMany(p => p.CartItems)
+      .WithMany()
       .HasForeignKey(ci => ci.ProductId)
       .OnDelete(DeleteBehavior.Cascade);
 
