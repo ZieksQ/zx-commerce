@@ -9,6 +9,5 @@ public class Product : BaseEntity
   public int Stock { get; set; }
 
   public ICollection<CategoryProduct> CategoryProducts { get; set; } = [];
-  public ICollection<CartItem> CartItems { get; set; } = [];
   public ICollection<OrderItem> OrderItems { get; set; } = [];
 }
