@@ -1,4 +1,5 @@
 using ECommerce.Api.Data;
+using ECommerce.Api.Endpoints;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,5 +15,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options
     .UseSnakeCaseNamingConvention());
 
 var app = builder.Build();
+
+app.MapUserEndpoints();
 
 app.Run();
