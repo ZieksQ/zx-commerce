@@ -26,6 +26,20 @@ public class AppDbContext : DbContext
       .HasKey(u => u.Id);
 
     modelBuilder.Entity<User>()
+      .HasIndex(u => u.Email)
+      .IsUnique();
+
+    // According to RFC 5321 and 5322, the max length of an email is 254 characters
+    modelBuilder.Entity<User>()
+      .Property(u => u.Email)
+      .HasMaxLength(254);
+
+    // BCrypt uses VARCHAR(60) ASP.NET Core Identity uses VARCHAR(84). 255 for future-proofing
+    modelBuilder.Entity<User>()
+      .Property(u => u.PasswordHash)
+      .HasMaxLength(255);
+
+    modelBuilder.Entity<User>()
       .Property(u => u.FirstName)
       .HasMaxLength(100);
 
@@ -43,6 +57,7 @@ public class AppDbContext : DbContext
 
     modelBuilder.Entity<Product>()
       .Property(p => p.Price)
+      .HasPrecision(18, 4)
       .IsRequired();
 
     modelBuilder.Entity<Product>()
@@ -51,6 +66,10 @@ public class AppDbContext : DbContext
 
     modelBuilder.Entity<Category>()
       .HasKey(c => c.Id);
+
+    modelBuilder.Entity<Category>()
+      .HasIndex(c => c.Name)
+      .IsUnique();
 
     modelBuilder.Entity<Category>()
       .Property(c => c.Name)
@@ -104,8 +123,20 @@ public class AppDbContext : DbContext
       .HasKey(o => o.Id);
 
     modelBuilder.Entity<Order>()
+      .Property(o => o.TotalPrice)
+      .HasPrecision(18, 4)
+      .IsRequired();
+
+    modelBuilder.Entity<Order>()
       .Property(o => o.DeliveryAddress)
-      .HasMaxLength(255);
+      .HasMaxLength(255)
+      .IsRequired();
+
+    modelBuilder.Entity<Order>()
+      .HasOne(o => o.User)
+      .WithMany()
+      .HasForeignKey(o => o.UserId)
+      .OnDelete(DeleteBehavior.Restrict);
 
     modelBuilder.Entity<OrderItem>()
       .HasKey(oi => oi.Id);
